@@ -25,8 +25,10 @@ function generateToken() {
     cy.visit("/" + env.GetDoguName() + "/account/security")
     cy.closeDialogs();
     cy.get('#token-name').type(Math.random().toString(),{force: true})
-    cy.get("div").contains("Select Token Type").click({force: true}) //select("User Token")
-    cy.get("#react-select-2-listbox").contains("User Token").click({force: true})
+    // Do not rely on the generated react-select number (e.g. "react-select-2-listbox"): it shifts
+    // when other selects (e.g. in SonarQube promo dialogs) were rendered before.
+    cy.get("#token-select-type").click({force: true})
+    cy.get('[id^="react-select-"][id$="-listbox"]').contains("User Token").click({force: true})
     cy.get("button").contains("Generate").click({force: true})
     cy.get("code").then((val) => {
         cy.task("setAPIToken", val.text())
