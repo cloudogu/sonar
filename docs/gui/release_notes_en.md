@@ -6,6 +6,17 @@ Technical details on a release can be found in the corresponding [Changelog](htt
 
 ## [Unreleased]
 
+## [v26.9.0-1] - 2026-12-02
+### Changed
+- The Dogu now offers SonarQube version v26.9.0. The release notes can be found [here](https://docs.sonarsource.com/sonarqube-community-build/server-update-and-maintenance/release-notes).
+- Upgrading to this version is only possible from SonarQube v25.12 or newer.
+
+### Fixed
+- Plugins are updated again when upgrading from SonarQube v25.x to v26.x.
+- Plugins not updated by Dogu versions v26.2.0-1 to v26.2.0-3 are updated with this version.
+- Upgrades no longer fail if SonarQube is still starting when the upgrade begins.
+- A failed upgrade no longer leaves temporary administrator accounts behind in SonarQube.
+
 ## [v26.2.0-3] - 2026-11-25
 ### Fixed
 - SonarQube did not start if the proxy was enabled but proxy/no_proxy_hosts was not set. The error occurred since version v25.12.0-15.
@@ -17,9 +28,9 @@ Technical details on a release can be found in the corresponding [Changelog](htt
 ## [v26.2.0-1] - 2026-11-05
 ### Changed
 - The Dogu now offers SonarQube version v26.2.0. The release notes can be found [here](https://docs.sonarsource.com/sonarqube-community-build/server-update-and-maintenance/release-notes).
-  - SonarQube v26 no longer supports PostgreSQL 13. The PostgreSQL Dogu is therefore required in version v14.12-1 or newer.
-  - Upgrading to this version is only possible from SonarQube v25.x.
-  - Due to a known bug, a direct upgrade from SonarQube v25.x to v26.5 or newer is not possible. Upgrade to this version (v26.2.0) first.
+- SonarQube v26 no longer supports PostgreSQL 13. The PostgreSQL Dogu is therefore required in version v14.12-1 or newer.
+- Upgrading to this version is only possible from SonarQube v25.x.
+- Due to a known bug, a direct upgrade from SonarQube v25.x to v26.5 or newer is not possible. Upgrade to this version (v26.2.0) first.
 
 ### Fixed
 - Upgrading from Dogu version v25.1.0-5 or older no longer fails because of the obsolete CAS plugin, which prevented SonarQube from starting.

@@ -8,7 +8,8 @@ Then(/^the page shows the replicated data of the user in tabular form$/, functio
     cy.fixture("testuser_data").then((testuserdata) => {
         cy.get("#login").contains(testuserdata.username)
         cy.get("#email").contains(testuserdata.mail)
-        cy.get("#account-page nav").contains(testuserdata.displayName)
+        // SonarQube 26.9 shows the display name in the account sidebar, which is no longer inside #account-page
+        cy.get('[data-component="account-sidebar"]').contains(testuserdata.displayName)
     })
 });
 
