@@ -125,7 +125,8 @@ teardown() {
   run shouldAddCesAdminGroupToAllProjects
 
   assert_failure
-  assert_line "date: invalid date 'foo_bar'"
+  # date quotes the value with ' or ‘…’ depending on the locale
+  assert_line --regexp "^date: invalid date .*foo_bar.*$"
   assert_line "ERROR: Parsing timestamp from registry 'amend_projects_with_ces_admin_permissions'"
   assert_equal "$(mock_get_call_num "${doguctl}")" "1"
 }
