@@ -2,7 +2,7 @@
 
 Im Folgenden finden Sie die Release Notes für das SonarQube-Dogu. 
 
-Technische Details zu einem Release finden Sie im zugehörigen [Changelog](https://docs.cloudogu.com/de/docs/dogus/sonar/CHANGELOG/).
+Technische Details zu einem Release finden Sie im zugehörigen [Changelog](https://docs.cloudogu.com/de/ecosystem/operations-manual/dogus/sonarqube/changelog).
 
 ## [Unreleased]
 
